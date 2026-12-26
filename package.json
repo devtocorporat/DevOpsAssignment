@@ -1,0 +1,7 @@
+{
+  "name": "devops-task-tracker",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
