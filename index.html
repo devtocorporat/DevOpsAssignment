@@ -15,10 +15,15 @@
       </header>
 
       <form id="task-form" class="task-form" autocomplete="off">
-        <label class="sr-only" for="task-input">New task</label>
-        <input id="task-input" name="task" type="text" maxlength="200" placeholder="What needs to be done?" required>
-        <button type="submit">Add task</button>
+        <label class="sr-only" for="task-input">New task or natural-language quick add</label>
+        <input id="task-input" name="task" type="text" maxlength="200" placeholder="e.g. Renew domain invoice Friday at 4 PM, urgent" required>
+        <div class="quick-actions">
+          <button id="voice-button" type="button" class="voice-button" aria-label="Add task with voice">Voice</button>
+          <button type="submit">Add task</button>
+        </div>
       </form>
+      <p id="voice-status" class="voice-status" aria-live="polite"></p>
+      <p id="alert-banner" class="alert-banner" role="alert" hidden></p>
 
       <div class="toolbar">
         <div class="filters" role="group" aria-label="Filter tasks">
@@ -26,7 +31,10 @@
           <button type="button" class="filter-button" data-filter="active" aria-pressed="false">Active</button>
           <button type="button" class="filter-button" data-filter="completed" aria-pressed="false">Completed</button>
         </div>
-        <p id="task-count" class="task-count" aria-live="polite"></p>
+        <div class="toolbar-meta">
+          <p id="task-count" class="task-count" aria-live="polite"></p>
+          <button id="alerts-button" type="button" class="alerts-button">Enable alerts</button>
+        </div>
       </div>
 
       <ul id="task-list" class="task-list" aria-label="Tasks"></ul>

@@ -84,6 +84,11 @@ h1 {
   box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
 }
 
+.quick-actions {
+  display: flex;
+  gap: 8px;
+}
+
 .task-form button {
   border: 0;
   border-radius: 10px;
@@ -91,6 +96,16 @@ h1 {
   background: #2563eb;
   color: #fff;
   font-weight: 750;
+}
+
+.task-form .voice-button {
+  background: #eef2ff;
+  color: #3730a3;
+}
+
+.task-form .voice-button.is-listening {
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .task-form button:hover {
@@ -103,6 +118,40 @@ h1 {
   justify-content: space-between;
   gap: 16px;
   margin: 20px 0 12px;
+}
+
+.toolbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.alerts-button {
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #4b5563;
+  padding: 6px 8px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.voice-status {
+  min-height: 18px;
+  margin: 6px 0 0;
+  color: #6b7280;
+  font-size: 0.8125rem;
+}
+
+.alert-banner {
+  margin: 10px 0 0;
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #92400e;
+  padding: 9px 10px;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .filters {
@@ -149,6 +198,32 @@ h1 {
   min-height: 58px;
   border-bottom: 1px solid #e5e7eb;
   padding: 8px 2px;
+}
+
+.task-content {
+  min-width: 0;
+}
+
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 5px;
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.task-tag {
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  padding: 2px 7px;
+  font-weight: 750;
+}
+
+.task-tag.urgent {
+  background: #fee2e2;
+  color: #b91c1c;
 }
 
 .task-item:last-child {
@@ -252,6 +327,14 @@ h1 {
 
   .task-form {
     grid-template-columns: 1fr;
+  }
+
+  .quick-actions {
+    width: 100%;
+  }
+
+  .quick-actions button {
+    flex: 1;
   }
 
   .task-form button {

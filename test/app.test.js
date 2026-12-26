@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {
+  parseNaturalTask,
   createTask,
   toggleTask,
   updateTaskTitle,
@@ -73,4 +74,42 @@ test("tasks round-trip through storage", () => {
   saveTasks(storage, tasks);
   assert.deepEqual(loadTasks(storage), tasks);
   assert.deepEqual(loadTasks({ getItem: () => "not-json" }), []);
+});
+
+test("natural-language parser extracts title, weekday, time, and urgent default", () => {
+  const now = new Date(2026, 11, 26, 10, 0, 0);
+  const parsed = parseNaturalTask("Renew domain invoice Friday at 4 PM, urgent", now);
+
+  assert.equal(parsed.title, "Renew domain invoice");
+  assert.deepEqual(parsed.tags, ["urgent"]);
+  assert.equal(parsed.dueAt, new Date(2027, 0, 1, 16, 0, 0).toISOString());
+  assert.deepEqual(parsed.reminder, { mode: "minutesBefore", minutes: 60 });
+});
+
+test("explicit reminder overrides urgent default", () => {
+  const now = new Date(2026, 11, 26, 10, 0, 0);
+  const parsed = parseNaturalTask("Submit report tomorrow at 9 AM urgent remind me 30 minutes before", now);
+
+  assert.equal(parsed.title, "Submit report");
+  assert.deepEqual(parsed.tags, ["urgent"]);
+  assert.equal(parsed.dueAt, new Date(2026, 11, 27, 9, 0, 0).toISOString());
+  assert.deepEqual(parsed.reminder, { mode: "minutesBefore", minutes: 30 });
+});
+
+test("parser supports tags and relative reminder phrases", () => {
+  const now = new Date(2026, 11, 26, 10, 0, 0);
+  const parsed = parseNaturalTask("Call client #work alert me in 20 minutes", now);
+
+  assert.equal(parsed.title, "Call client");
+  assert.deepEqual(parsed.tags, ["work"]);
+  assert.equal(parsed.dueAt, null);
+  assert.deepEqual(parsed.reminder, { mode: "minutesFromNow", minutes: 20 });
+});
+
+test("parser handles explicit month and 24-hour time", () => {
+  const now = new Date(2026, 5, 1, 10, 0, 0);
+  const parsed = parseNaturalTask("Plan release December 31 at 18:30", now);
+
+  assert.equal(parsed.title, "Plan release");
+  assert.equal(parsed.dueAt, new Date(2026, 11, 31, 18, 30, 0).toISOString());
 });
